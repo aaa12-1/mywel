@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单CSS动画示例</title>
+    <style>
+        /* 页面基础样式，让元素居中显示 */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        /* 动画元素样式 */
+        .animated-box {
+            width: 150px;
+            height: 150px;
+            background-color: #4285f4;
+            border-radius: 10px;
+            /* 调用自定义动画，名称为rotate-scale，持续3秒，匀速，无限循环 */
+            animation: rotate-scale 3s linear infinite;
+        }
+
+        /* 定义关键帧动画：rotate-scale */
+        @keyframes rotate-scale {
+            /* 动画起始状态 */
+            0% {
+                transform: rotate(0deg) scale(1); /* 无旋转，原始大小 */
+                background-color: #4285f4; /* 蓝色 */
+            }
+            /* 动画中间状态（50%进度） */
+            50% {
+                transform: rotate(180deg) scale(1.2); /* 旋转180度，放大1.2倍 */
+                background-color: #ea4335; /* 红色 */
+            }
+            /* 动画结束状态（回到起始状态） */
+            100% {
+                transform: rotate(360deg) scale(1); /* 旋转360度，恢复原始大小 */
+                background-color: #4285f4; /* 蓝色 */
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="animated-box"></div>
+</body>
+</html>
